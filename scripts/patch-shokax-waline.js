@@ -420,7 +420,6 @@ function startFirstTrack() {
       audioPlayer.value.currentTime = 0
     initialTrackSelected = true
   }
-  playingStore.playing = true
   playingStore.currentId++
   return true
 }
@@ -433,7 +432,7 @@ function disarmFirstGesturePlayback() {
 }
 
 function armFirstGesturePlayback() {
-  if (resumeOnFirstGesture)
+  if (resumeOnFirstGesture || !playingStore.playing)
     return
   resumeOnFirstGesture = (event: Event) => {
     disarmFirstGesturePlayback()
@@ -448,9 +447,6 @@ function armFirstGesturePlayback() {
       if (originalPlayButton)
         return
     }
-    if (!playingStore.currentSong)
-      startFirstTrack()
-    playingStore.playing = true
     syncPlayback()
   }
   gestureEvents.forEach(event => window.addEventListener(event, resumeOnFirstGesture!, { once: true, capture: true, passive: true }))
@@ -508,6 +504,9 @@ async function syncPlayback() {
 }
 
 onMounted(() => {
+  // A full page load always starts paused. Playback must be user-initiated,
+  // even when a previous tab session had persisted playing=true.
+  playingStore.playing = false
   watch(() => playingStore.currentId, syncPlayback)
   watch(() => playingStore.volume, () => {
     const player = audioPlayer.value
@@ -602,10 +601,32 @@ function startFirstTrack() {`,
       audioPlayer.value.currentTime = 0
     initialTrackSelected = true
   }
-  playingStore.playing = true
   playingStore.currentId++
   return true
 }`,
+  )
+
+  // Autoplay is opt-in. Keep the player paused on every full page load and
+  // never start music from an unrelated first click. These targeted
+  // replacements are idempotent, so repeated postinstall runs stay stable.
+  source = source.replace(
+    'function armFirstGesturePlayback() {\n  if (resumeOnFirstGesture)\n    return',
+    'function armFirstGesturePlayback() {\n  if (resumeOnFirstGesture || !playingStore.playing)\n    return',
+  )
+  source = source.replace(
+    `    if (!playingStore.currentSong)
+      startFirstTrack()
+    playingStore.playing = true
+    syncPlayback()`,
+    '    syncPlayback()',
+  )
+  source = source.replace(
+    `onMounted(() => {
+  watch(() => playingStore.currentId, syncPlayback)`,
+    `onMounted(() => {
+  // A full page load always starts paused. Playback must be user-initiated.
+  playingStore.playing = false
+  watch(() => playingStore.currentId, syncPlayback)`,
   )
   if (source !== originalNyxSource)
     fs.writeFileSync(nyxAudioPlayer, source)
