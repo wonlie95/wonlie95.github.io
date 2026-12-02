@@ -4,6 +4,33 @@
   let activeRequest;
   let navigating = false;
 
+  // 独立页面：不参与站内无缝跳转，直接在新标签页里完整加载。
+  const STANDALONE_PATH = /^\/brain(\/|$)/;
+
+  const markStandaloneLinks = (root = document) => {
+    root.querySelectorAll('a[href]').forEach((link) => {
+      let url;
+      try {
+        url = new URL(link.getAttribute('href'), window.location.href);
+      }
+      catch {
+        return;
+      }
+      if (url.origin !== window.location.origin || !STANDALONE_PATH.test(url.pathname))
+        return;
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
+      link.setAttribute('data-no-seamless', '');
+    });
+  };
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', () => markStandaloneLinks(), { once: true });
+  else
+    markStandaloneLinks();
+
+  document.addEventListener('shokax:page-loaded', () => markStandaloneLinks());
+
   const dynamicSelectors = [
     '#brand .pjax',
     '#imgs',
