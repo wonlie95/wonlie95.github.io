@@ -49,6 +49,7 @@ menu:
   archives: /archives/ || list-alt
   tags: /tags/ || tags
   friends: /friends/ || heart
+  brain: /brain/ || heartbeat
   about: /about/ || user
 social:
   github: https://github.com/wonlie95 || github || "#191717"

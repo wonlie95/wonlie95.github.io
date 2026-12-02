@@ -20,6 +20,9 @@ pretty_urls:
 
 source_dir: source
 public_dir: public
+# 脑力训练馆是独立的静态页面，不能套用 Hexo 的页面模板。
+skip_render:
+  - brain/**
 tag_dir: tags
 archive_dir: archives
 category_dir: categories
