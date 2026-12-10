@@ -3,7 +3,7 @@ title: "【教程】我个人喜欢的AU处理人声步骤"
 date: 2021-11-18T04:28:00.000Z
 updated: 2026-08-12T15:55:00.000Z
 toc: true
-cover: "images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/8b053a2dd02bdd26.png"
+cover: "images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/34fffb675181aa9d.png"
 permalink: N202111180428/
 categories:
   - "教程"
@@ -33,17 +33,17 @@ Output Gain:0
 控制减少-8左右
 
 1. **水果**右键点击数字-点击 **AU**属性节拍与小节 和水果同步节拍数字 打开节拍器 用剃刀工具对轨
-![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/8b053a2dd02bdd26.png)
+![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/34fffb675181aa9d.png)
 
 1. VST-Fabfilter-Fab-Q（人声 EQ均衡器）
 90低切去喷麦，150低沉/明亮 500攻受 （ 调低变攻） 1800高音 5000去齿音 8000高通模式
 
-![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/2e54e7c17b7e84e9.png)
+![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/56807ea8d7dcdc1d.png)
 
-![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/30b5667a86a05c92.png)
+![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/2f82bd046fef3328.png)
 
 1. VST-Effect-BBE Sound-@H82谐音激励器（BBE谐音激励器）
-![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/1d319555403a57fd.png)
+![图片](/images/notion/39bbe25ea1ee4130b4a2cf150d47daf1/72f0018a7bfa9e9b.png)
 
 92Hz低音调频 1.5低音混合 1.2kHz 高频混合
 
