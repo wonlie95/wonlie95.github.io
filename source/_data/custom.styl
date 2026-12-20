@@ -94,11 +94,19 @@ html {
   transition: none !important;
 }
 
-// ShokaX 0.5.4 still ships the old rule that permanently hides the music
-// panel button. Nyx Player owns this button now, so expose it whenever the
-// original player module is enabled.
-#tool .player #showBtn {
-  display: block;
+// 保留主题绑定的按钮节点，隐藏旧入口。菜单按内容宽度排列，给播放器留出空间。
+#tool .item.player { display: none !important; }
+#nav > .inner { align-items: center; max-width: 100%; }
+#nav .inner > .menu { width: auto; white-space: nowrap; flex-shrink: 0; }
+#nav #rightNav { order: 2; margin-left: auto; }
+@media (max-width: 1024px) {
+  #nav .inner > .menu .item { padding: 0 .32rem; }
+  #nav .inner > .menu .item .ic { display: none; }
+}
+@media (max-width: 600px) {
+  #nav .inner > .menu { display: none; }
+  #nav .inner .toggle .lines { padding: .7rem; }
+  #nav #rightNav .item { padding: .4rem; }
 }
 
 .cursor-snowflake {

@@ -628,6 +628,8 @@ function startFirstTrack() {`,
   playingStore.playing = false
   watch(() => playingStore.currentId, syncPlayback)`,
   )
+  // 操作顶部控件时，让已经打开的完整面板保持可见。
+  source = source.replace('ignore: [showBtnEl, playBtnEl]', "ignore: [showBtnEl, playBtnEl, '#mini-music']")
   if (source !== originalNyxSource)
     fs.writeFileSync(nyxAudioPlayer, source)
 }
@@ -803,6 +805,15 @@ if (fs.existsSync(nyxMusicLyric)) {
 }`,
     )
   }
+  // 两个面板共用同一句歌词，只让原播放器下载和解析一次。
+  if (!source.includes('miniLine')) {
+    source = source.replace("import type { Song }", "import { miniLine } from '../../../miniLine'\nimport type { Song }")
+      .replace('let idx = 0', 'let idx = -1')
+      .replace('const url = lrcUrl.value', 'const url = lrcUrl.value\n  lrcRes.value = []')
+      .replace('await lrc.fetchLyric()', 'await lrc.fetchLyric()\n    if (url !== lrcUrl.value) return')
+      .replace('showLyric.value = []', 'showLyric.value = []\n  idx = -1')
+      .replace('</script>', "watchEffect(() => { miniLine.value = showLyric.value[0]?.text ?? '' })\n</script>")
+  }
   fs.writeFileSync(nyxMusicLyric, source)
 }
 
@@ -834,6 +845,13 @@ onMounted(() => {
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 })`,
   )
+  // 安装依赖时把自定义组件放回 Nyx，让它与右下角面板共用播放状态。
+  for (const file of ['MiniPlayer.vue', 'miniLine.ts'])
+    fs.copyFileSync(path.join(__dirname, '..', 'tools', file), path.join(nyxPlayerRoot, 'src', file))
+  if (!source.includes('import MiniPlayer')) {
+    source = source.replace('import AudioPlayer from', "import MiniPlayer from './MiniPlayer.vue'\nimport AudioPlayer from")
+      .replace('<template>', '<template>\n  <Teleport to="#nav > .inner"><MiniPlayer /></Teleport>')
+  }
   fs.writeFileSync(nyxMainPlayer, source)
 }
 
