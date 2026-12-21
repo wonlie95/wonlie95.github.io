@@ -1,0 +1,28 @@
+/* 播放器与右下角面板共用数据，样式只作用于顶栏。 */
+#mini-music {
+  overflow:hidden; display:flex; align-items:center; flex:0 1 350px; min-width:0; height:40px;
+  margin:0 10px; padding:0 12px 0 6px; border-radius:12px; color:white;
+  background:linear-gradient(115deg,#191922,#08090d 65%); border:1px solid #ffffff30;
+  box-shadow:0 3px 12px #06061638; text-shadow:none; box-sizing:border-box;
+}
+#mini-music button { display:grid; place-items:center; flex:none; width:30px; height:30px; padding:0; cursor:pointer;
+  border:none; border-radius:50%; background:none; color:inherit; font:inherit; }
+#mini-music button:hover { color:#99e5ff; }
+#mini-music button:disabled { opacity:.45; }
+#mini-music svg { width:18px; height:18px; fill:currentColor; }
+#mini-music .play { background:#edf8ff; color:#090a10; width:27px; height:27px; margin-right:3px; }
+#mini-music .play:hover { background:#9be5ff; color:black; }
+#mini-music .details { display:flex; flex:1; min-width:0; gap:8px; text-align:left; border-radius:6px; margin-right:8px; }
+#mini-music .disc { flex:none; position:relative; width:29px; height:29px; line-height:29px; text-align:center;
+  border-radius:6px; overflow:hidden; background:#353447; color:#bdeaff; }
+#mini-music .disc img { position:absolute; inset:0; width:29px; height:29px; object-fit:cover; }
+#mini-music .track { min-width:0; }
+#mini-music strong, #mini-music small { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#mini-music strong { font-size:13px; line-height:17px; }
+#mini-music small { font-size:11px; line-height:15px; color:#abd9ef; }
+#mini-music input { width:clamp(42px,5vw,64px); min-width:0; margin:0; accent-color:#a5e4ff; cursor:pointer; }
+@media(max-width:850px) {
+  #mini-music .disc { display:none; }
+  #mini-music { margin:0 3px; padding:0 6px; flex-grow:1; }
+  #mini-music button { width:24px; }
+}

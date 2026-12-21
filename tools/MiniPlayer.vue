@@ -37,7 +37,8 @@ function mute() {
   <div id="mini-music" role="group" aria-label="音乐播放器" @click.stop>
     <button class="details" :aria-expanded="music.showPlayer" aria-label="展开或收起完整播放器"
       :title="song?.name || '音乐列表'" @click="music.showPlayer = !music.showPlayer">
-      <span class="disc">♫<img v-if="song?.pic" :key="song.pic" :src="song.pic" alt="" @error="($event.target as HTMLImageElement).hidden = true"></span>
+      <!-- 封面从第一帧就固定大小，避免原图把导航栏撑开。 -->
+      <span class="disc">♫<img v-if="song?.pic" :key="song.pic" width="29" height="29" :src="song.pic" alt="" @error="($event.target as HTMLImageElement).hidden = true"></span>
       <span class="track">
         <strong>{{ song?.name || '音乐列表' }}</strong>
         <small :title="miniLine">{{ miniLine || song?.artist || '正在载入…' }}</small>
@@ -57,33 +58,3 @@ function mute() {
     <input type="range" min="0" max="1" step=".01" :value="level" aria-label="音量" @input="adjust">
   </div>
 </template>
-
-<style scoped>
-#mini-music {
-  display:flex; align-items:center; flex:0 1 350px; min-width:0; height:40px;
-  margin:0 10px; padding:0 12px 0 6px; border-radius:12px; color:white;
-  background:linear-gradient(115deg,#191922,#08090d 65%); border:1px solid #ffffff30;
-  box-shadow:0 3px 12px #06061638; text-shadow:none; box-sizing:border-box;
-}
-button { display:grid; place-items:center; flex:none; width:30px; height:30px; padding:0; cursor:pointer;
-  border:none; border-radius:50%; background:none; color:inherit; font:inherit; }
-button:hover { color:#99e5ff; }
-button:disabled { opacity:.45; }
-svg { width:18px; height:18px; fill:currentColor; }
-.play { background:#edf8ff; color:#090a10; width:27px; height:27px; margin-right:3px; }
-.play:hover { background:#9be5ff; color:black; }
-.details { display:flex; flex:1; min-width:0; gap:8px; text-align:left; border-radius:6px; margin-right:8px; }
-.disc { flex:none; position:relative; width:29px; height:29px; line-height:29px; text-align:center;
-  border-radius:6px; overflow:hidden; background:#353447; color:#bdeaff; }
-.disc img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.track { min-width:0; }
-strong,small { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-strong { font-size:13px; line-height:17px; }
-small { font-size:11px; line-height:15px; color:#abd9ef; }
-input { width:clamp(42px,5vw,64px); min-width:0; margin:0; accent-color:#a5e4ff; cursor:pointer; }
-@media(max-width:850px) {
-  .disc { display:none; }
-  #mini-music { margin:0 3px; padding:0 6px; flex-grow:1; }
-  button { width:24px; }
-}
-</style>
