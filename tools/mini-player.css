@@ -2,11 +2,13 @@
 #mini-music {
   overflow:hidden; display:flex; align-items:center; flex:0 1 350px; min-width:0; height:40px;
   margin:0 10px; padding:0 12px 0 6px; border-radius:12px; color:white;
-  background:linear-gradient(115deg,#191922,#08090d 65%); border:1px solid #ffffff30;
-  box-shadow:0 3px 12px #06061638; text-shadow:none; box-sizing:border-box;
+  /* 透出导航栏的渐变，浅色区域靠文字阴影保持清晰。 */
+  background:rgba(35,41,93,.19); border:1px solid #ffffff42;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px #ffffff12; text-shadow:0 1px 3px #101638aa; box-sizing:border-box;
 }
 #mini-music button { display:grid; place-items:center; flex:none; width:30px; height:30px; padding:0; cursor:pointer;
-  border:none; border-radius:50%; background:none; color:inherit; font:inherit; }
+  border:none; border-radius:50%; background:none; color:inherit; font:inherit; text-shadow:inherit; }
 #mini-music button:hover { color:#99e5ff; }
 #mini-music button:disabled { opacity:.45; }
 #mini-music svg { width:18px; height:18px; fill:currentColor; }
@@ -19,7 +21,9 @@
 #mini-music .track { min-width:0; }
 #mini-music strong, #mini-music small { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 #mini-music strong { font-size:13px; line-height:17px; }
-#mini-music small { font-size:11px; line-height:15px; color:#abd9ef; }
+#mini-music small { font-size:11px; line-height:15px; color:#edf8ff; }
+#nav.show #mini-music { color:var(--text-color); text-shadow:none; background:rgba(122,146,204,.16); }
+#nav.show #mini-music small { color:inherit; opacity:.88; }
 #mini-music input { width:clamp(42px,5vw,64px); min-width:0; margin:0; accent-color:#a5e4ff; cursor:pointer; }
 @media(max-width:850px) {
   #mini-music .disc { display:none; }
