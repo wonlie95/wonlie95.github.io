@@ -3,7 +3,7 @@ title: "【教程】桌游模拟器 使用说明"
 date: 2022-11-02T13:03:00.000Z
 updated: 2026-08-12T15:55:00.000Z
 toc: true
-cover: "images/notion/674eb71e0b3f471ba7a9c37049cf1ead/3e238e9e7760af1a.png"
+cover: "images/notion/674eb71e0b3f471ba7a9c37049cf1ead/e3cd265c603293b5.png"
 permalink: N202211021303/
 categories:
   - "教程"
@@ -16,15 +16,15 @@ notion_url: "https://app.notion.com/p/674eb71e0b3f471ba7a9c37049cf1ead"
 
 **第一步，打开桌游模拟器设置面板（主菜单也有齿轮选项可以开，不用进游戏中）**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/3e238e9e7760af1a.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/e3cd265c603293b5.png)
 
 **第二步，点击文件夹图标，在系统中打开文件夹。**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/1da69f6d4c4c8f40.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/6fdd588c6e155859.png)
 
 **最后一步，将压缩包中与目录中对应的文件名的文件解压到****对应路径****中**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/41a938828d556a23.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/4f729b8fa5e8c1ba.png)
 
 ————————————————————————————————————————————————————————————————————————————————————————
 
@@ -32,22 +32,22 @@ notion_url: "https://app.notion.com/p/674eb71e0b3f471ba7a9c37049cf1ead"
 
 **第一步，打开桌游模拟器设置面板（主菜单也有齿轮选项可以开，不用进游戏中）**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/520fb639cf478646.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/927960652dc2cd21.png)
 
 **第二部，点击右上角X旁边的按钮。**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/241317a420914eab.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/daa5c84e7a3676f2.png)
 
 **第三步，在创意工坊寻找社区的翻译（默认简体字是机翻，看起来蛮乐的，想用也可以用）**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/eaa4169fb79cc61e.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/f1b1a1eb0cf4521d.png)
 
 **第四步，订阅中文翻译**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/54c3ea90efd5dbad.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/e48cfdc6d8f040fa.png)
 
 **第五步，回到第三步的界面选择中文翻译**
 
-![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/007b998d06426fa7.png)
+![图片](/images/notion/674eb71e0b3f471ba7a9c37049cf1ead/0a9fb3dad55fb37b.png)
 
 **最后点击确定就大功告成。**
